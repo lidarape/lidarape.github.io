@@ -6,9 +6,9 @@
 <title>Ruleta de lugares por conocer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Diseño: una sola columna centrada, la ruleta es el protagonista; paleta de textiles andinos sobre fondo vino oscuro. */
+/* Diseño: una sola columna centrada, la ruleta es la protagonista; paleta de textiles andinos sobre fondo vino oscuro. */
 :root{
   --bg:#2a0f14; --panel:#3a1a1f; --ink:#fbf1dc; --muted:#d9bfa0;
   --gold:#f2b632; --teal:#1f9d8f; --line:#5a2e33;
@@ -22,6 +22,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)
 body{padding:24px 16px 48px}
 h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -30,8 +31,11 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 .head{text-align:center}
 .head h1{font-size:clamp(28px,7vw,42px);font-weight:800;line-height:1.1}
 .head p{margin:8px 0 0;color:var(--muted)}
+.modos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.modos button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:600 15px var(--body);cursor:pointer}
+.modos button[aria-pressed="true"]{background:var(--gold);color:#2a0f14;border-color:var(--gold)}
 .stage{position:relative;width:min(100%,460px);aspect-ratio:1/1}
-#rueda{width:100%;height:100%;display:block;border-radius:50%;cursor:pointer;transition:transform 5.2s cubic-bezier(.12,.62,.08,1);box-shadow:0 0 0 6px var(--gold),0 14px 40px rgba(0,0,0,.5)}
+#rueda{width:100%;height:100%;display:block;border-radius:50%;cursor:pointer;transition:transform 9s cubic-bezier(.12,.62,.08,1);box-shadow:0 0 0 6px var(--gold),0 14px 40px rgba(0,0,0,.5)}
 .puntero{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:32px solid var(--ink);filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));z-index:2}
 .centro{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:22%;aspect-ratio:1/1;border-radius:50%;background:var(--bg);border:5px solid var(--gold);color:var(--gold);font-family:var(--display);font-weight:800;font-size:clamp(11px,3vw,15px);letter-spacing:.04em;cursor:pointer;z-index:2}
 .centro:disabled{opacity:.6;cursor:default}
@@ -43,6 +47,12 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
     <h1>¿A dónde vamos?</h1>
     <p>Presiona la ruleta y descubre tu próximo lugar por conocer.</p>
   </header>
+  <div class="modos" role="group" aria-label="Modo de la ruleta">
+    <button type="button" id="mAzar" data-modo="azar" aria-pressed="true">Al azar</button>
+    <button type="button" id="mOrden" data-modo="orden" aria-pressed="false">En orden</button>
+    <button type="button" id="mTorneo" data-modo="torneo" aria-pressed="false">Torneo de 2</button>
+    <button type="button" id="bSonido" aria-pressed="true">Sonido: sí</button>
+  </div>
   <div class="stage">
     <div class="puntero" aria-hidden="true"></div>
     <canvas id="rueda" width="920" height="920" role="img" aria-label="Ruleta de lugares por conocer"></canvas>
@@ -52,6 +62,44 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 </main>
 
 <style>
+.torneo{max-width:560px;margin:24px auto 0;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 20px}
+.torneo h2{font-size:20px;color:var(--gold)}
+.torneo .st{margin:6px 0 10px}
+.torneo ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.torneo li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.18)}
+.torneo li .num{font-weight:700;color:var(--gold);margin-right:6px}
+.torneo li .cu{color:var(--muted);font-size:14px}
+.torneo li .co{color:var(--teal);font-weight:700;font-size:13px}
+.torneo button{margin-top:12px;background:transparent;color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:8px 16px;font:600 15px var(--body);cursor:pointer}
+</style>
+<style>
+.torneo .lb{display:block;margin:8px 0 4px;color:var(--muted);font-size:14px}
+.torneo select,.torneo input,.torneo textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:16px var(--body)}
+.torneo .acc{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:4px}
+.torneo input{margin-top:12px}
+.torneo .tmsg{margin:10px 0 0;font-size:14px;color:var(--teal);min-height:20px}
+</style>
+<section class="torneo" id="torneo" hidden>
+  <h2>Torneo de dos</h2>
+  <label class="lb" for="yo">Estoy jugando como</label>
+  <select id="yo"></select>
+  <p class="st" id="tStatus"></p>
+  <ol id="tLista"></ol>
+  <div class="acc">
+    <button type="button" id="bEnlace">Copiar enlace con los lugares</button>
+    <button type="button" id="bResultado" hidden>Copiar mi resultado</button>
+    <button type="button" id="tReiniciar">Reiniciar el torneo</button>
+  </div>
+  <input type="text" id="salida" readonly hidden aria-label="Texto para copiar">
+  <div id="pegarBox" hidden>
+    <label class="lb" for="pegar" id="lbPegar">Pega aquí el resultado de la otra persona</label>
+    <textarea id="pegar" rows="3"></textarea>
+    <button type="button" id="bPegar">Agregar resultado</button>
+  </div>
+  <p class="tmsg" id="tMsg" role="status"></p>
+</section>
+
+<style>
 .res{width:100%;max-width:560px;margin:20px auto 0;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:18px 20px;min-height:110px}
 .res .et{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .res h2{font-size:clamp(24px,6vw,32px);margin:4px 0 2px;color:var(--gold)}
@@ -59,7 +107,7 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 .res p{margin:0}
 </style>
 <section class="res" id="res" aria-live="polite">
-  <div class="et">Tu destino</div>
+  <div class="et" id="resEt">Tu destino</div>
   <h2 id="resNombre">Aún sin sortear</h2>
   <p class="reg" id="resRegion"></p>
   <p id="resDesc">Gira la ruleta para que salga un lugar.</p>
@@ -80,17 +128,29 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 .edit{max-width:560px;margin:28px auto 0;border-top:1px solid var(--line);padding-top:16px}
 .edit summary{cursor:pointer;font-weight:600;color:var(--gold)}
 .edit label{display:block;margin:12px 0 6px;color:var(--muted);font-size:14px}
-.edit textarea{width:100%;min-height:190px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:16px/1.5 var(--body);resize:vertical}
+.edit textarea{width:100%;min-height:170px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:16px/1.5 var(--body);resize:vertical}
+.edit input[type=text],.edit input[type=number]{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:16px var(--body)}
+.edit .par{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px}
 .edit .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .edit button{background:transparent;color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:8px 16px;font:600 15px var(--body);cursor:pointer}
 .edit button.prim{background:var(--gold);color:#2a0f14}
 .edit .msg{margin-top:8px;font-size:14px;color:var(--teal);min-height:20px}
 .pie{max-width:560px;margin:24px auto 0;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:420px){.edit .par{grid-template-columns:1fr}}
 </style>
-<details class="edit">
+<details class="edit" id="edit">
   <summary>Cambiar los lugares de la ruleta</summary>
-  <label for="lista">Un lugar por línea (entre 2 y 24). Los cambios quedan guardados solo en tu navegador.</label>
+  <div id="parBox" class="par" hidden>
+    <div><label for="n1">Nombre de la persona 1</label><input type="text" id="n1" maxlength="20"></div>
+    <div><label for="n2">Nombre de la persona 2</label><input type="text" id="n2" maxlength="20"></div>
+    <div><label for="giros">Giros c/u</label><input type="number" id="giros" min="1" max="30"></div>
+  </div>
+  <label for="lista" id="lbA">Un lugar por línea (entre 2 y 24). Los cambios quedan guardados solo en tu navegador.</label>
   <textarea id="lista" spellcheck="false"></textarea>
+  <div id="boxB" hidden>
+    <label for="listaB" id="lbB">Lugares de la persona 2</label>
+    <textarea id="listaB" spellcheck="false"></textarea>
+  </div>
   <div class="fila">
     <button class="prim" id="aplicar" type="button">Aplicar lista</button>
     <button id="restaurar" type="button">Volver a la lista original</button>
@@ -117,16 +177,156 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
   ];
   var COLORES=["#c8372d","#f2b632","#1f9d8f","#7a2e6e","#e8741e","#2f5d8a"];
   var TEXTO=["#fbf1dc","#2a0f14","#fbf1dc","#fbf1dc","#2a0f14","#fbf1dc"];
-  var KEY="ruleta-lugares-v1";
-  var lugares=BASE.slice(), rot=0, girando=false, siguiente=0;
-  var cv=document.getElementById("rueda"), ctx=cv.getContext("2d");
-  var btn=document.getElementById("girar"), centro=document.getElementById("centro");
+  var KEY="ruleta-lugares-v2";
+  var MODOS=["azar","orden","torneo"];
+  var S={modo:"azar",A:BASE.slice(),B:[],n1:"Yo",n2:"Mi amiga",giros:10,yo:null,sonido:true};
+  var DUR=9,AC=null,mus=null;
+  function audio(){
+    if(!S.sonido)return null;
+    try{
+      if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}
+      if(AC.state==="suspended")AC.resume();
+      return AC;
+    }catch(e){return null;}
+  }
+  function tic(a,when,p){
+    var o=a.createOscillator(),g=a.createGain();
+    o.type="triangle";o.frequency.setValueAtTime(900+400*(1-p),when);
+    g.gain.setValueAtTime(0.0001,when);
+    g.gain.exponentialRampToValueAtTime(0.25,when+0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001,when+0.05);
+    o.connect(g);g.connect(a.destination);o.start(when);o.stop(when+0.06);
+  }
+  function sonidoInicio(dur){
+    var a=audio();if(!a)return;
+    try{
+      var t0=a.currentTime;
+      var master=a.createGain();
+      master.gain.setValueAtTime(0.0001,t0);
+      master.gain.exponentialRampToValueAtTime(0.5,t0+dur*0.9);
+      master.connect(a.destination);
+      var lp=a.createBiquadFilter();lp.type="lowpass";
+      lp.frequency.setValueAtTime(180,t0);
+      lp.frequency.exponentialRampToValueAtTime(1100,t0+dur);
+      lp.connect(master);
+      var o1=a.createOscillator(),o2=a.createOscillator(),o3=a.createOscillator();
+      o1.type="sawtooth";o2.type="sawtooth";o3.type="sine";
+      o1.frequency.setValueAtTime(55,t0);
+      o2.frequency.setValueAtTime(58.3,t0);
+      o3.frequency.setValueAtTime(220,t0);
+      o3.frequency.exponentialRampToValueAtTime(440,t0+dur);
+      var g3=a.createGain();g3.gain.value=0.15;
+      o1.connect(lp);o2.connect(lp);o3.connect(g3);g3.connect(lp);
+      [o1,o2,o3].forEach(function(o){o.start(t0);o.stop(t0+dur+0.6);});
+      var t=0,iv=0.07;
+      while(t<dur-0.2){tic(a,t0+t,t/dur);t+=iv;iv*=1.07;}
+      mus={master:master};
+    }catch(e){}
+  }
+  function silenciar(){
+    if(!mus||!AC)return;
+    try{
+      var t=AC.currentTime;
+      mus.master.gain.cancelScheduledValues(t);
+      mus.master.gain.setValueAtTime(Math.max(mus.master.gain.value,0.0001),t);
+      mus.master.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+    }catch(e){}
+    mus=null;
+  }
+  function sonidoFin(){
+    var a=audio();
+    silenciar();
+    if(!a)return;
+    try{
+      var t0=a.currentTime;
+      [261.63,329.63,392,523.25].forEach(function(f,i){
+        var o=a.createOscillator(),g=a.createGain(),w=t0+0.05+i*0.11;
+        o.type="triangle";o.frequency.value=f;
+        g.gain.setValueAtTime(0.0001,w);
+        g.gain.exponentialRampToValueAtTime(0.3,w+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,w+0.9);
+        o.connect(g);g.connect(a.destination);o.start(w);o.stop(w+1);
+      });
+    }catch(e){}
+  }
+  var desdeEnlace=false;
+  function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+  function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
+  var T={turno:0,hechos:[0,0],cont:{}};
+  var lugares=[],rot=0,girando=false,siguiente=0;
+  var cv=document.getElementById("rueda"),ctx=cv.getContext("2d");
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id){return document.getElementById(id);}
+
+  function porNombre(s){
+    var f=BASE.filter(function(b){return b.n.toLowerCase()===s.toLowerCase();})[0];
+    return f||{n:s};
+  }
+  function parsear(txt,max){
+    var seen={},out=[];
+    txt.split("\n").forEach(function(s){
+      s=s.trim();var k=s.toLowerCase();
+      if(s&&!seen[k]&&out.length<max){seen[k]=1;out.push(porNombre(s));}
+    });
+    return out;
+  }
+  function nombres(arr){return arr.map(function(x){return x.n;});}
 
   try{
     var g=JSON.parse(localStorage.getItem(KEY)||"null");
-    if(g&&g.length>=2&&g.length<=24){lugares=g.map(function(x){return typeof x==="string"?{n:x}:x;});}
+    if(g){
+      if(g.A&&g.A.length>=1&&g.A.length<=24)S.A=g.A.map(porNombre);
+      if(g.B&&g.B.length<=12)S.B=g.B.map(porNombre);
+      if(MODOS.indexOf(g.modo)>=0)S.modo=g.modo;
+      if(g.n1)S.n1=String(g.n1).slice(0,20);
+      if(g.n2)S.n2=String(g.n2).slice(0,20);
+      if(g.giros>=1&&g.giros<=30)S.giros=Math.floor(g.giros);
+      if(g.yo===0||g.yo===1)S.yo=g.yo;
+      if(g.sonido===false)S.sonido=false;
+    }
   }catch(e){}
+  try{
+    var q=new URLSearchParams(location.search).get("r");
+    if(q){
+      var o=dec(q);
+      if(o&&o.A&&o.B&&o.A.length&&o.B.length){
+        S.modo="torneo";
+        S.A=o.A.slice(0,12).map(function(x){return porNombre(String(x).slice(0,60));});
+        S.B=o.B.slice(0,12).map(function(x){return porNombre(String(x).slice(0,60));});
+        if(o.n1)S.n1=String(o.n1).slice(0,20);
+        if(o.n2)S.n2=String(o.n2).slice(0,20);
+        if(o.g>=1&&o.g<=30)S.giros=Math.floor(o.g);
+        S.yo=(o.y===0||o.y===1)?o.y:null;
+        desdeEnlace=true;
+      }
+    }
+  }catch(e){}
+  function guardar(){
+    if(desdeEnlace)return;
+    try{localStorage.setItem(KEY,JSON.stringify({modo:S.modo,A:nombres(S.A),B:nombres(S.B),n1:S.n1,n2:S.n2,giros:S.giros,yo:S.yo,sonido:S.sonido}));}catch(e){}
+  }
+
+  function rueda(){
+    if(S.modo!=="torneo")return S.A;
+    var seen={},out=[];
+    S.A.slice(0,12).concat(S.B).forEach(function(x){
+      var k=x.n.toLowerCase();
+      if(!seen[k]){seen[k]=1;out.push(x);}
+    });
+    return out;
+  }
+  function completo(){return T.hechos[0]>=S.giros&&T.hechos[1]>=S.giros;}
+  function terminado(){
+    if(S.modo!=="torneo")return false;
+    if(S.yo!==null)return T.hechos[S.yo]>=S.giros;
+    return completo();
+  }
+  function quienGira(){return S.yo!==null?S.yo:T.turno;}
+  function nombreJ(j){return j===0?S.n1:S.n2;}
+  function reiniciarTorneo(){
+    T={turno:0,hechos:[0,0],cont:{}};
+    $("hist").innerHTML="";$("histSec").hidden=true;
+  }
 
   function dibujar(){
     var W=cv.width,R=W/2,n=lugares.length,seg=2*Math.PI/n;
@@ -148,65 +348,259 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
     }
   }
 
-  function mostrar(l){
-    document.getElementById("resNombre").textContent=l.n;
-    document.querySelector("#res .et").textContent="Tu destino · lugar "+(lugares.indexOf(l)+1)+" de "+lugares.length;
-    document.getElementById("resRegion").textContent=l.r?l.r+", Perú":"";
-    document.getElementById("resDesc").textContent=l.d||"¡Ese es tu próximo destino!";
-    var sec=document.getElementById("histSec"),ul=document.getElementById("hist");
-    sec.hidden=false;
-    var li=document.createElement("li");li.textContent=l.n;ul.insertBefore(li,ul.firstChild);
-    while(ul.children.length>8)ul.removeChild(ul.lastChild);
+  function botones(){
+    var bloqueado=girando||lugares.length<2||(S.modo==="torneo"&&(S.B.length<1||terminado()));
+    $("girar").disabled=bloqueado;$("centro").disabled=bloqueado;
+    var txt="Girar la ruleta";
+    if(S.modo==="torneo"){
+      if(S.B.length<1)txt="Falta la lista de "+S.n2;
+      else if(terminado())txt=S.yo!==null?"Ya hiciste tus giros":"Torneo terminado";
+      else txt="Gira "+nombreJ(quienGira());
+    }
+    $("girar").textContent=txt;
+  }
+
+  function renderTorneo(){
+    var p=$("torneo");p.hidden=S.modo!=="torneo";
+    if(p.hidden)return;
+    var ul=$("tLista");ul.innerHTML="";
+    if(S.B.length<1){
+      $("tStatus").textContent="Falta la lista de "+S.n2+". Escríbela en «Cambiar los lugares de la ruleta» y pulsa Aplicar lista.";
+      return;
+    }
+    var yo=S.yo;
+    $("pegarBox").hidden=yo===null;
+    $("bResultado").hidden=yo===null||T.hechos[yo]<1;
+    if(yo!==null)$("lbPegar").textContent="Pega aquí el resultado de "+nombreJ(1-yo);
+    var fin1="Este es el orden para ir (primero los lugares en que coincidieron):";
+    if(yo===null){
+      if(completo())$("tStatus").textContent="Terminó. "+fin1;
+      else $("tStatus").textContent="Turno de "+nombreJ(T.turno)+". "+S.n1+": "+T.hechos[0]+" de "+S.giros+" giros. "+S.n2+": "+T.hechos[1]+" de "+S.giros+" giros.";
+    }else if(T.hechos[yo]<S.giros){
+      $("tStatus").textContent="Gira "+nombreJ(yo)+". Llevas "+T.hechos[yo]+" de "+S.giros+" giros.";
+    }else if(T.hechos[1-yo]<S.giros){
+      $("tStatus").textContent="Terminaste tus giros. Pulsa «Copiar mi resultado», envíaselo a "+nombreJ(1-yo)+" y pega aquí el suyo.";
+    }else{
+      $("tStatus").textContent="Ya están los resultados de las dos. "+fin1;
+    }
+    var filas=Object.keys(T.cont).map(function(k){return T.cont[k];}).filter(function(f){return f.c[0]+f.c[1]>0;});
+    filas.sort(function(a,b){
+      var ca=(a.c[0]>0&&a.c[1]>0)?1:0,cb=(b.c[0]>0&&b.c[1]>0)?1:0;
+      if(ca!==cb)return cb-ca;
+      var ta=a.c[0]+a.c[1],tb=b.c[0]+b.c[1];
+      if(ta!==tb)return tb-ta;
+      return a.o-b.o;
+    });
+    filas.forEach(function(f,i){
+      var li=document.createElement("li");
+      var izq=document.createElement("span");
+      var num=document.createElement("span");num.className="num";num.textContent=(i+1)+".";
+      izq.appendChild(num);izq.appendChild(document.createTextNode(f.n));
+      var der=document.createElement("span");
+      var cu=document.createElement("span");cu.className="cu";
+      cu.textContent=S.n1+" "+f.c[0]+" · "+S.n2+" "+f.c[1];
+      der.appendChild(cu);
+      if(f.c[0]>0&&f.c[1]>0){
+        var co=document.createElement("span");co.className="co";co.textContent="  coinciden";
+        der.appendChild(co);
+      }
+      li.appendChild(izq);li.appendChild(der);ul.appendChild(li);
+    });
+  }
+
+  function sincronizar(){
+    MODOS.forEach(function(m){
+      var b=document.querySelector('[data-modo="'+m+'"]');
+      b.setAttribute("aria-pressed",String(S.modo===m));
+    });
+    var t=S.modo==="torneo";
+    $("bSonido").textContent="Sonido: "+(S.sonido?"sí":"no");
+    $("bSonido").setAttribute("aria-pressed",String(S.sonido));
+    $("parBox").hidden=!t;$("boxB").hidden=!t;
+    $("n1").value=S.n1;$("n2").value=S.n2;$("giros").value=S.giros;
+    $("lista").value=nombres(S.A).join("\n");
+    $("listaB").value=nombres(S.B).join("\n");
+    $("lbA").textContent=t?"Lugares de "+S.n1+" (uno por línea, hasta 12)":"Un lugar por línea (entre 2 y 24). Los cambios quedan guardados solo en tu navegador.";
+    $("lbB").textContent="Lugares de "+S.n2+" (uno por línea, hasta 12)";
+    var sel=$("yo");sel.innerHTML="";
+    [["","Los dos en esta pantalla, por turnos"],["0",S.n1],["1",S.n2]].forEach(function(p){
+      var op=document.createElement("option");op.value=p[0];op.textContent=p[1];sel.appendChild(op);
+    });
+    sel.value=S.yo===null?"":String(S.yo);
+  }
+
+  function refrescar(){
+    lugares=rueda();
+    dibujar();sincronizar();renderTorneo();botones();guardar();
+  }
+
+  function mostrar(l,idx){
+    var et="Tu destino";
+    if(S.modo==="orden")et="Tu destino · lugar "+(idx+1)+" de "+lugares.length;
+    $("resEt").textContent=et;
+    $("resNombre").textContent=l.n;
+    $("resRegion").textContent=l.r?l.r+", Perú":"";
+    $("resDesc").textContent=l.d||"¡Ese es tu próximo destino!";
+    $("histSec").hidden=false;
+    var ul=$("hist"),li=document.createElement("li");li.textContent=l.n;
+    ul.insertBefore(li,ul.firstChild);
+    while(ul.children.length>12)ul.removeChild(ul.lastChild);
   }
 
   function girar(){
-    if(girando)return;
-    girando=true;btn.disabled=true;centro.disabled=true;
-    var n=lugares.length,seg=360/n;
-    var idx=siguiente%n;
-    siguiente=(idx+1)%n;
+    if(girando||$("girar").disabled)return;
+    girando=true;botones();
+    sonidoInicio(reduce?0.2:DUR);
+    var n=lugares.length,seg=360/n,idx;
+    if(S.modo==="orden"){idx=siguiente%n;siguiente=(idx+1)%n;}
+    else idx=Math.floor(Math.random()*n);
+    var jugador=quienGira();
     var jitter=(Math.random()-.5)*seg*.7;
     var objetivo=-((idx+.5)*seg+jitter);
     var actual=((rot%360)+360)%360;
     var delta=(((objetivo-actual)%360)+360)%360;
-    var vueltas=reduce?0:360*5;
-    rot=rot+vueltas+delta;
-    if(reduce){cv.style.transitionDuration="0.01s";}
+    rot=rot+(reduce?0:360*8)+delta;
+    cv.style.transitionDuration=reduce?"0.01s":DUR+"s";
     cv.style.transform="rotate("+rot+"deg)";
     var hecho=false;
     function fin(){
       if(hecho)return;hecho=true;
-      girando=false;btn.disabled=false;centro.disabled=false;
-      mostrar(lugares[idx]);
+      girando=false;
+      sonidoFin();
+      var l=lugares[idx];
+      if(S.modo==="torneo"){
+        var k=l.n.toLowerCase();
+        if(!T.cont[k])T.cont[k]={n:l.n,c:[0,0],o:idx};
+        T.cont[k].c[jugador]++;
+        T.hechos[jugador]++;
+        if(S.yo===null){
+          var otro=1-jugador;
+          if(T.hechos[otro]<S.giros)T.turno=otro;
+          else if(T.hechos[jugador]<S.giros)T.turno=jugador;
+        }
+        $("resEt").textContent="Giro de "+nombreJ(jugador);
+      }
+      mostrar(l,idx);
+      if(S.modo==="torneo")$("resEt").textContent="Giro de "+nombreJ(jugador);
+      renderTorneo();botones();
     }
     cv.addEventListener("transitionend",function h(e){if(e.target!==cv)return;cv.removeEventListener("transitionend",h);fin();});
-    setTimeout(fin,reduce?200:5600);
+    setTimeout(fin,reduce?200:DUR*1000+400);
   }
 
-  btn.addEventListener("click",girar);
-  centro.addEventListener("click",girar);
+  $("girar").addEventListener("click",girar);
+  $("centro").addEventListener("click",girar);
   cv.addEventListener("click",girar);
 
-  var ta=document.getElementById("lista"),msg=document.getElementById("msg");
-  function llenar(){ta.value=lugares.map(function(x){return x.n;}).join("\n");}
-  document.getElementById("aplicar").addEventListener("click",function(){
-    var lineas=ta.value.split("\n").map(function(s){return s.trim();}).filter(Boolean).slice(0,24);
-    if(lineas.length<2){msg.style.color="#f2b632";msg.textContent="Escribe al menos 2 lugares, uno por línea.";return;}
-    var nuevos=lineas.map(function(nombre){
-      var f=BASE.filter(function(b){return b.n.toLowerCase()===nombre.toLowerCase();})[0];
-      return f?f:{n:nombre};
+  MODOS.forEach(function(m){
+    document.querySelector('[data-modo="'+m+'"]').addEventListener("click",function(){
+      if(girando)return;
+      S.modo=m;siguiente=0;
+      if(m==="torneo"){
+        reiniciarTorneo();
+        if(S.B.length<1){$("edit").open=true;$("msg").style.color="#f2b632";$("msg").textContent="Escribe los lugares de "+S.n2+" y pulsa Aplicar lista.";}
+      }
+      refrescar();
     });
-    lugares=nuevos;siguiente=0;
-    try{localStorage.setItem(KEY,JSON.stringify(lugares));}catch(e){}
-    dibujar();msg.style.color="";msg.textContent="Lista aplicada: "+lugares.length+" lugares.";
   });
-  document.getElementById("restaurar").addEventListener("click",function(){
-    lugares=BASE.slice();siguiente=0;
-    try{localStorage.removeItem(KEY);}catch(e){}
-    llenar();dibujar();msg.style.color="";msg.textContent="Lista original restaurada.";
+  $("tReiniciar").addEventListener("click",function(){
+    if(girando)return;
+    reiniciarTorneo();msgT("");renderTorneo();botones();
   });
 
-  llenar();dibujar();
+  $("bSonido").addEventListener("click",function(){
+    S.sonido=!S.sonido;
+    if(!S.sonido)silenciar();
+    sincronizar();guardar();
+  });
+  function msgT(t){$("tMsg").textContent=t;}
+  function copiar(texto,ok){
+    var sal=$("salida");sal.hidden=false;sal.value=texto;
+    try{sal.focus();sal.select();}catch(e){}
+    var falla=function(){msgT("Copia el texto de la casilla de arriba (mantén pulsado y elige Copiar).");};
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(function(){msgT(ok);},falla);
+      else falla();
+    }catch(e){falla();}
+  }
+  function posicion(k){
+    for(var i=0;i<lugares.length;i++){if(lugares[i].n.toLowerCase()===k)return i;}
+    return 999;
+  }
+  $("yo").addEventListener("change",function(){
+    if(girando)return;
+    var v=$("yo").value;
+    S.yo=v===""?null:parseInt(v,10);
+    reiniciarTorneo();msgT("");$("salida").hidden=true;
+    refrescar();
+  });
+  $("bEnlace").addEventListener("click",function(){
+    var base="";
+    try{base=location.href.split("#")[0].split("?")[0];}catch(e){}
+    var y=S.yo===0?1:S.yo===1?0:1;
+    var u=base+"?r="+enc({A:nombres(S.A),B:nombres(S.B),n1:S.n1,n2:S.n2,g:S.giros,y:y});
+    copiar(u,"Enlace copiado. Envíalo por WhatsApp: se abrirá con la ruleta ya armada.");
+  });
+  $("bResultado").addEventListener("click",function(){
+    if(S.yo===null)return;
+    var c={};
+    Object.keys(T.cont).forEach(function(k){var v=T.cont[k].c[S.yo];if(v>0)c[T.cont[k].n]=v;});
+    copiar("RULETA1."+enc({p:S.yo,n:nombreJ(S.yo),c:c}),"Resultado copiado. Pégalo en el chat con "+nombreJ(1-S.yo)+".");
+  });
+  $("bPegar").addEventListener("click",function(){
+    if(S.yo===null)return;
+    var t=$("pegar").value.trim();
+    if(t.indexOf("RULETA1.")!==0){msgT("Ese texto no es un resultado de la ruleta. Debe empezar con RULETA1.");return;}
+    var o;
+    try{o=dec(t.slice(8));}catch(e){msgT("No pude leer ese resultado. Pídele que lo copie otra vez.");return;}
+    if(!o||!(o.p===0||o.p===1)||!o.c||typeof o.c!=="object"){msgT("No pude leer ese resultado. Pídele que lo copie otra vez.");return;}
+    if(o.p===S.yo){msgT("Ese resultado es tuyo. Pega el de "+nombreJ(1-S.yo)+".");return;}
+    Object.keys(T.cont).forEach(function(k){T.cont[k].c[o.p]=0;});
+    var total=0;
+    Object.keys(o.c).forEach(function(nm){
+      var v=Math.floor(o.c[nm]);
+      if(!(v>0&&v<=30))return;
+      var k=String(nm).toLowerCase();
+      if(!T.cont[k])T.cont[k]={n:String(nm).slice(0,60),c:[0,0],o:posicion(k)};
+      T.cont[k].c[o.p]=v;total+=v;
+    });
+    T.hechos[o.p]=total;
+    $("pegar").value="";
+    renderTorneo();botones();
+    msgT("Resultado de "+nombreJ(o.p)+" agregado.");
+  });
+
+  var msg=$("msg");
+  $("aplicar").addEventListener("click",function(){
+    if(girando)return;
+    desdeEnlace=false;
+    var t=S.modo==="torneo";
+    var a=parsear($("lista").value,t?12:24);
+    if(t){
+      var b=parsear($("listaB").value,12);
+      var n1=$("n1").value.trim()||"Yo",n2=$("n2").value.trim()||"Mi amiga";
+      var gi=parseInt($("giros").value,10);if(!(gi>=1&&gi<=30))gi=10;
+      if(a.length<1||b.length<1){msg.style.color="#f2b632";msg.textContent="Cada persona debe escribir al menos 1 lugar.";return;}
+      S.A=a;S.B=b;S.n1=n1;S.n2=n2;S.giros=gi;
+      reiniciarTorneo();
+    }else{
+      if(a.length<2){msg.style.color="#f2b632";msg.textContent="Escribe al menos 2 lugares, uno por línea.";return;}
+      S.A=a;siguiente=0;
+    }
+    refrescar();
+    msg.style.color="";msg.textContent="Lista aplicada: "+lugares.length+" lugares en la ruleta.";
+  });
+  $("restaurar").addEventListener("click",function(){
+    if(girando)return;
+    desdeEnlace=false;
+    S.A=BASE.slice();S.B=[];siguiente=0;
+    if(S.modo==="torneo")reiniciarTorneo();
+    refrescar();
+    msg.style.color="";msg.textContent="Lista original restaurada.";
+  });
+
+  if(S.modo==="torneo")reiniciarTorneo();
+  refrescar();
 })();
 </script>
 </body>
