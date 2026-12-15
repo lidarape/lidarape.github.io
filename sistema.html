@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema LIDARA · Inventario, ventas y calidad para droguerías, boticas y farmacias</title>
+<meta name="description" content="LIDARA: sistema web para droguerías, boticas y farmacias del Perú. Inventario por lote, ventas, compras, caja, calidad BPA/BPOF, facturación electrónica y reportes.">
+<link rel="canonical" href="https://lidarape.github.io/sistema.html">
+<meta property="og:title" content="Sistema LIDARA para droguerías, boticas y farmacias">
+<meta property="og:description" content="Inventario por lote, ventas, compras, caja, calidad BPA/BPOF y facturación electrónica en un solo sistema.">
+<meta property="og:url" content="https://lidarape.github.io/sistema.html">
+<meta property="og:image" content="https://lidarape.github.io/hero.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3A78;--dk:#15295A;--red:#E0232E;--redl:#FF5A63;--wa:#25A244;--bg:#F4F6FA;--line:#DCE3F0;--ink:#1D2B4A;--muted:#5A6478}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.disp{font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:.2px}
+.disp span{color:var(--red)}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:26px;letter-spacing:1px;color:#fff;text-decoration:none}.brand span{color:var(--redl)}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;margin-left:16px}
+.nav a.cta{background:var(--red);padding:9px 16px;border-radius:10px}
+.hero{background:linear-gradient(135deg,var(--dk),var(--navy));color:#fff;padding:54px 0 48px}
+.kicker{display:inline-block;color:var(--redl);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,6.4vw,64px);margin:0 0 14px}
+.hero h1 span{color:var(--redl)}
+.hero p{max-width:680px;font-size:18px;color:#DCE6FA;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:inherit;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 22px;border:2px solid transparent}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+section{padding:46px 0}
+.head{margin-bottom:24px}.head h2{font-size:clamp(28px,4.6vw,44px);margin:0 0 8px;color:var(--navy)}
+.head p{margin:0;color:var(--muted);max-width:680px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.card p,.card li{margin:0;color:var(--muted);font-size:15px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.ico{font-size:26px;margin-bottom:6px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan h3{font-size:22px}
+.plan .tag{display:inline-block;background:#E8EEFA;color:var(--navy);font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.cta-box{background:var(--navy);color:#fff;border-radius:18px;padding:30px;text-align:center}
+.cta-box h2{margin:0 0 8px;font-size:clamp(26px,4.2vw,40px)}.cta-box h2 span{color:var(--redl)}
+.cta-box p{margin:0 auto 18px;max-width:600px;color:#DCE6FA}
+.cta-box .btns{justify-content:center}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
+@media(max-width:560px){.nav a:not(.cta){display:none}.hero{padding:38px 0 34px}.btn{width:100%;text-align:center}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sistema LIDARA","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Sistema web de inventario por lote, ventas, compras, caja, calidad BPA/BPOF y reportes para droguerías, boticas y farmacias del Perú.","url":"https://lidarape.github.io/sistema.html","provider":{"@type":"ProfessionalService","name":"LIDARA","url":"https://lidarape.github.io/","areaServed":"PE"}}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">LIDA<span>RA</span></a>
+<div class="nav"><a href="#facturacion">Facturación</a><a href="#validacion">Validación</a><a href="./">⌂ Inicio</a><a class="cta" href="https://wa.me/51917580401?text=Hola%20LIDARA,%20quiero%20una%20demo%20del%20sistema" target="_blank" rel="noopener">Solicitar demo</a></div></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Sistema LIDARA</div>
+  <h1 class="disp">TODA LA GESTIÓN DE TU <span>DROGUERÍA, BOTICA Y FARMACIA</span> EN UN SOLO SISTEMA</h1>
+  <p>Inventario por lote y vencimiento, ventas, compras, caja, calidad BPA/BPOF y reportes. Diseñado por un Químico Farmacéutico para la normativa sanitaria peruana.</p>
+  <div class="btns"><a class="btn btn-wa" href="https://wa.me/51917580401?text=Hola%20LIDARA,%20quiero%20una%20demo%20del%20sistema" target="_blank" rel="noopener">Solicitar una demo</a><a class="btn btn-ghost" href="#modulos">Ver módulos</a></div>
+</div></div>
+
+<section id="modulos"><div class="wrap">
+  <div class="head"><div class="kicker">Módulos</div><h2 class="disp">LO QUE <span>INCLUYE</span></h2><p>Todo lo necesario para operar y demostrar el cumplimiento ante la inspección.</p></div>
+  <div class="grid">
+    <div class="card"><div class="ico">📦</div><h3>Inventario por lote</h3><p>Stock, lotes, fechas de vencimiento y alertas. Trazabilidad de cada producto desde la compra hasta la venta.</p></div>
+    <div class="card"><div class="ico">🧾</div><h3>Ventas y facturación</h3><p>Ventas, boletas y facturas. Comprobantes electrónicos SUNAT con las credenciales de tu empresa. <a href="#facturacion" style="color:var(--red);font-weight:800">Ver tipo de facturación</a></p></div>
+    <div class="card"><div class="ico">🛒</div><h3>Compras y proveedores</h3><p>Registro de compras, proveedores y recepción con datos de lote y registro sanitario.</p></div>
+    <div class="card"><div class="ico">💵</div><h3>Caja</h3><p>Apertura y cierre de caja, ingresos, egresos y arqueo por turno y por usuario.</p></div>
+    <div class="card"><div class="ico">✅</div><h3>Calidad BPA / BPOF</h3><p>Registros de recepción, almacenamiento, cuarentena, temperatura y documentos de apoyo al Sistema de Calidad.</p></div>
+    <div class="card"><div class="ico">📊</div><h3>Reportes</h3><p>Kardex, vencimientos, stock, ventas y compras para tomar decisiones y responder a la autoridad.</p></div>
+  </div>
+</div></section>
+
+<section id="facturacion" class="alt"><div class="wrap">
+  <div class="head"><div class="kicker">Facturación</div><h2 class="disp">TIPO DE <span>FACTURACIÓN</span></h2><p>Comprobantes electrónicos ante SUNAT o control interno, según el tipo y el plan de tu establecimiento.</p></div>
+  <div class="grid">
+    <div class="card"><div class="ico">🧾</div><h3>Factura y boleta electrónica</h3><p>Facturas (serie F, con RUC) y boletas (serie B) enviadas directo a SUNAT desde el sistema, firmadas con el certificado digital de tu empresa. Recibe la constancia de SUNAT y emite nota de crédito al anular una venta.</p></div>
+    <div class="card"><div class="ico">🚚</div><h3>Guía de remisión electrónica</h3><p>Guía de remisión remitente con emisión directa a SUNAT: traslado por venta, entre establecimientos, por compra o devolución, con transporte público o privado.</p></div>
+    <div class="card"><div class="ico">📒</div><h3>Boleta y ticket para Nuevo RUS</h3><p>Si tu botica o farmacia es Nuevo RUS y no está obligada a emitir electrónicamente, el sistema numera boletas y tickets automáticamente. También puedes trabajar solo con control interno.</p></div>
+    <div class="card"><div class="ico">🔢</div><h3>Series por sucursal</h3><p>Numeración automática de factura, boleta y guía, con series propias para cada sucursal.</p></div>
+    <div class="card"><div class="ico">✔️</div><h3>Reglas de venta incluidas</h3><p>La boleta desde S/ 700 pide DNI o RUC, la factura exige RUC y desde S/ 2,000 el sistema avisa de la bancarización, permitiendo registrar la justificación.</p></div>
+    <div class="card"><div class="ico">📥</div><h3>Factura de compra en XML o PDF</h3><p>En Compras puedes cargar la factura electrónica de tu proveedor y el sistema lee sus datos para ahorrarte el tipeo.</p></div>
+  </div>
+  <div class="grid" style="margin-top:16px"><div class="card"><h3>Qué facturación incluye cada plan</h3><ul><li><b>Básico:</b> control interno, sin facturación electrónica.</li><li><b>Estándar (botica y farmacia):</b> facturación electrónica a elección del cliente.</li><li><b>Completo (droguería):</b> con facturación electrónica.</li><li><b>Operador:</b> factura electrónica de los servicios de almacenamiento a tus clientes.</li></ul></div><div class="card"><h3>Lo que necesitas</h3><p>Para emitir comprobantes electrónicos tu empresa usa su propio certificado digital y sus credenciales SUNAT, que se ingresan solo dentro del sistema. LIDARA trabaja en soles.</p></div></div>
+</div></section>
+
+<section id="validacion"><div class="wrap">
+  <div class="head"><div class="kicker">Validación</div><h2 class="disp">TIPO DE <span>VALIDACIÓN</span></h2><p>Un sistema computarizado en un establecimiento farmacéutico debe poder demostrar que hace lo que dice. LIDARA viene preparado para eso.</p></div>
+  <div class="grid">
+    <div class="card"><div class="ico">📐</div><h3>Basada en GAMP 5</h3><p>El paquete de validación sigue GAMP 5, categoría 5 (software a medida), el enfoque usado para sistemas computarizados en la industria farmacéutica.</p></div>
+    <div class="card"><div class="ico">📋</div><h3>Paquete documentado</h3><p>Plan de validación, requisitos de usuario (URS), análisis de riesgos, calificación de instalación (IQ), de operación (OQ) y de desempeño (PQ), matriz de trazabilidad, informe y control de cambios.</p></div>
+    <div class="card"><div class="ico">🔖</div><h3>Cada versión, identificada</h3><p>Cada versión del sistema lleva una huella de integridad (SHA-256) de sus archivos, y sus cambios quedan registrados en el control de cambios.</p></div>
+    <div class="card"><div class="ico">🧪</div><h3>Pruebas de verificación</h3><p>El sistema incluye una batería de pruebas que revisa la instalación, la seguridad web, el ingreso y la apertura de cada módulo.</p></div>
+    <div class="card"><div class="ico">✍️</div><h3>Firma electrónica y auditoría</h3><p>Las decisiones críticas (liberar o rechazar lotes, bajas, devoluciones) se firman con reautenticación, y todo cambio queda en auditoría con el valor anterior y el nuevo.</p></div>
+    <div class="card"><div class="ico">💾</div><h3>Respaldos verificables</h3><p>Copias de seguridad programadas y prueba de restauración, con procedimiento de contingencia documentado.</p></div>
+  </div>
+  <p class="note">La validación se ejecuta en cada establecimiento, con su Director Técnico, sobre la versión instalada. LIDARA entrega la documentación y las pruebas para hacerlo; no reemplaza la aprobación del responsable técnico.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><div class="kicker">Confianza</div><h2 class="disp">PENSADO PARA <span>AUDITORÍA</span></h2></div>
+  <div class="grid">
+    <div class="card"><h3>Sin borrado de registros</h3><p>Nada se elimina: los registros se anulan o desactivan con motivo, quedando todo auditado.</p></div>
+    <div class="card"><h3>Usuarios y permisos</h3><p>Cada persona accede solo a lo que le corresponde, con historial de quién hizo qué.</p></div>
+    <div class="card"><h3>Validación del sistema</h3><p>Documentación GAMP 5 y control de cambios. <a href="#validacion" style="color:var(--red);font-weight:800">Ver detalle</a></p></div>
+    <div class="card"><h3>Tus datos son tuyos</h3><p>Cada empresa trabaja con su propia información y sus propios respaldos.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><div class="kicker">Planes</div><h2 class="disp">UN PLAN PARA <span>CADA NEGOCIO</span></h2><p>Te recomendamos el plan según el tamaño y las operaciones de tu establecimiento.</p></div>
+  <div class="grid">
+    <div class="card plan"><span class="tag">Plan</span><h3>Estándar</h3><p>Para establecimientos que inician: inventario, ventas, compras y caja.</p></div>
+    <div class="card plan"><span class="tag">Plan</span><h3>Completo</h3><p>Suma calidad BPA/BPOF, reportes avanzados y documentación de validación.</p></div>
+    <div class="card plan"><span class="tag">Plan</span><h3>Operador</h3><p>Para operadores logísticos y varias sedes o almacenes.</p></div>
+  </div>
+  <p class="note">Escríbenos para conocer condiciones y cotización según tu caso.</p>
+</div></section>
+
+<section class="alt"><div class="wrap"><div class="cta-box">
+  <h2 class="disp">PRUEBA LIDARA <span>EN TU NEGOCIO</span></h2>
+  <p>Te mostramos el sistema funcionando con tus propios productos y te asesoramos en su implementación.</p>
+  <div class="btns"><a class="btn btn-wa" href="https://wa.me/51917580401?text=Hola%20LIDARA,%20quiero%20una%20demo%20del%20sistema" target="_blank" rel="noopener">Escríbenos al WhatsApp</a><a class="btn btn-ghost" href="mailto:lidaraconsultas@gmail.com?subject=Demo%20del%20sistema%20LIDARA">lidaraconsultas@gmail.com</a></div>
+</div></div></section>
+
+<footer>LIDARA · Asesoría y capacitación farmacéutica · Atención virtual a todo el Perú · WhatsApp 917 580 401</footer>
+</body>
+</html>
